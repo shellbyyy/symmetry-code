@@ -8,8 +8,8 @@ open import Agda.Primitive
 -- definition 2.6.1
 module _ 
   where
-  -- TODO: why does this break if  l l' X Y are defined in module??????
-  ap :{l l' : Level} {X : Set l} {Y : Set l'} {x x' : X} (f : X -> Y) -> (x ＝ x') -> (Id (f x) (f x'))
+  -- TODO: why does this break if  ℓ ℓ' X Y are defined in module??????
+  ap :{ℓ ℓ' : Level} {X : Set ℓ} {Y : Set ℓ'} {x x' : X} (f : X -> Y) -> (x ＝ x') -> (Id (f x) (f x'))
   ap f (refl x) = refl (f x)
 
 -- construction 2.6.2
@@ -31,10 +31,10 @@ module _
 
 -- exercise 2.6.3
 module _
-    {l l' l'' : Level}
-    {X : Set l}
-    {T : X -> Set l'}
-    {A : Set l''}
+    {ℓ ℓ' ℓ'' : Level}
+    {X : Set ℓ}
+    {T : X -> Set ℓ'}
+    {A : Set ℓ''}
     {f : A -> X}
   where
 
@@ -45,16 +45,16 @@ module _
 -- definition 2.6.4
 module _ 
   where
-    ptw : {l l' : Level} -> {X : Set l} -> {Y : X -> Set l'} -> (f g : (x : X) -> Y x) -> (f ＝ g) -> ((x : X) -> (f x) ＝ (g x))
+    ptw : {ℓ ℓ' : Level} -> {X : Set ℓ} -> {Y : X -> Set ℓ'} -> (f g : (x : X) -> Y x) -> (f ＝ g) -> ((x : X) -> (f x) ＝ (g x))
     ptw f f (refl x) = λ x → refl (f x)
 
 -- definition 2.6.5
 module _ 
   where
-    help : {l : Level} -> {A : Set l} -> {a b : A} -> (p : a ＝ b) -> ((p ∘ (refl a)) ＝ ((refl b) ∘ p))
+    help : {ℓ : Level} -> {A : Set ℓ} -> {a b : A} -> (p : a ＝ b) -> ((p ∘ (refl a)) ＝ ((refl b) ∘ p))
     help (refl b) = refl (refl b)
 
-    ns : {l l' : Level} -> {X : Set l} -> {Y : Set l'} -> {f g : X -> Y} -> (h : (w : X) -> (f w) ＝ (g w)) -> {x x' : X} -> (p : x ＝ x') -> ((h x') ∘ (ap f p)) ＝ ((ap g p) ∘ (h x))
+    ns : {ℓ ℓ' : Level} -> {X : Set ℓ} -> {Y : Set ℓ'} -> {f g : X -> Y} -> (h : (w : X) -> (f w) ＝ (g w)) -> {x x' : X} -> (p : x ＝ x') -> ((h x') ∘ (ap f p)) ＝ ((ap g p) ∘ (h x))
     -- how to tell agda that (h a) ∘ (refl a) = (h a) and (refl a) ∘ (h a) = (h a) exists? ⇒ like in ex 2.5.3
     -- this is really weird? how to do this nicer?
     ns h (refl a) = help (h a)
