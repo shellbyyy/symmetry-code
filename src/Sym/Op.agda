@@ -5,8 +5,8 @@ open import Sym.Nat.Base using (Nat)
 open import Agda.Primitive
 
 module _
-    {l : Level}
-    {X : Set l}
+    {ℓ : Level}
+    {X : Set ℓ}
   where
 
     iter : Nat -> (X -> X) -> (X -> X)
@@ -18,9 +18,9 @@ module _
     id x = x
 
 module _
-    {l : Level}
+    {ℓ : Level}
   where
-    id' : (X : Set l) -> (X -> X)
+    id' : (X : Set ℓ) -> (X -> X)
     id' X = id
 
 module _ 
