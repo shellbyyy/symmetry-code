@@ -2,6 +2,7 @@ module Sym.Equiv where
 -- module for chapter 2.9 Equivalences
 
 open import Sym.Sum
+open import Sym.Prod
 open import Sym.Id
 open import Agda.Primitive
 
@@ -19,7 +20,7 @@ module _
     singleton X a = Σ X (λ x → (a ＝ x))
 
 -- lemma 2.9.2
-module _
+module Lemma292
   where
     it : ∀ {ℓ} (X : Set ℓ) -> (a : X) -> isContr(singleton X a)
     it X a = (a , refl a) , (λ {(x , refl a) → refl'})
@@ -29,3 +30,6 @@ module _
   where
     preImage : ∀ {ℓ} {X : Set ℓ} -> {Y : Set ℓ} -> (f : X -> Y) -> (y : Y) -> Set ℓ
     preImage {ℓ} {X} f y = Σ X (λ x -> (y ＝ (f x)))
+
+    isEquiv : ∀ {ℓ} {X : Set ℓ} -> { Y : Set ℓ} -> (f : X -> Y ) -> Set ℓ
+    isEquiv {ℓ} {X} {Y} f = Π Y (λ y -> isContr(preImage f y))

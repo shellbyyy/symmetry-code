@@ -30,7 +30,7 @@ module _
 
 
 -- exercise 2.6.3
-module _
+module Exercise263
     {ℓ ℓ' ℓ'' : Level}
     {X : Set ℓ}
     {T : X -> Set ℓ'}
@@ -58,5 +58,10 @@ module _
     -- how to tell agda that (h a) ∘ (refl a) = (h a) and (refl a) ∘ (h a) = (h a) exists? ⇒ like in ex 2.5.3
     -- this is really weird? how to do this nicer?
     ns h (refl a) = help (h a)
+  
+data Pi {ℓ} (A : Set ℓ) (B : A -> Set ℓ) : Set ℓ where
+  Λ : ((a : A) -> B a) -> Pi A B
+
+Π = Pi
 
 
