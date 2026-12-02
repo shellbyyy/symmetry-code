@@ -3,6 +3,7 @@ module Sym.Equiv where
 
 open import Sym.Sum
 open import Sym.Id
+open import Agda.Primitive
 
 -- definition 2.9.1
 module _
@@ -17,10 +18,14 @@ module _
     singleton : ∀ {l} (X : Set l) -> (a : X) -> Set l
     singleton X a = Σ X (λ x → (a ＝ x))
 
--- -- lemma 2.9.2
+-- lemma 2.9.2
 module _
   where
     it : ∀ {l} (X : Set l) -> (a : X) -> isContr(singleton X a)
     it X a = (a , refl a) , (λ {(x , refl a) → refl'})
 
-
+-- lemma 2.9.3
+module _
+  where
+    preImage : ∀ {l} {X : Set l} -> {Y : Set l} -> (f : X -> Y) -> (y : Y) -> Set l
+    preImage {l} {X} f y = Σ X (λ x -> (y ＝ (f x)))
