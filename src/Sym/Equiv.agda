@@ -7,7 +7,7 @@ open import Sym.Id
 -- definition 2.9.1
 module _
   where
-    -- meant as isContr(X) = Sum (c : X) ((x : X) -> (c ＝x))
+    -- meant as isContr(X) = Sum (c : X) ((x : X) -> (c ＝ x))
     isContr : ∀ {l} (X : Set l) -> Set l
     isContr X = Σ X (λ c → (x : X) -> (c ＝ x))
 
@@ -20,7 +20,7 @@ module _
 -- -- lemma 2.9.2
 module _
   where
-    it : ∀ {l} {X : Set l} -> (a : X) -> isContr(singleton X a)
-    it a = {! !}
+    it : ∀ {l} (X : Set l) -> (a : X) -> isContr(singleton X a)
+    it X a = (a , refl a) , (λ {(x , refl a) → refl'})
 
 
