@@ -101,4 +101,7 @@ module _exercise'
 
 
 
+≡-uniq : ∀ {ℓ} {X : Set ℓ} -> {x y z : X} -> (a : Id x x) -> (b : Id x x) -> Id a b
+≡-uniq {ℓ} {X} {x} (refl x) (refl x) = refl'
+
     
