@@ -62,6 +62,8 @@ module _
 data Pi {ℓ} (A : Set ℓ) (B : A -> Set ℓ) : Set ℓ where
   Λ : ((a : A) -> B a) -> Pi A B
 
-Π = Pi
+Pi' : ∀{ℓ} (A : Set ℓ) -> (B : A -> Set ℓ) -> Set ℓ
+Pi' {ℓ} A B = (x : A) -> B x
+Π = Pi'
 
 
