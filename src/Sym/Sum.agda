@@ -1,6 +1,7 @@
 module Sym.Sum where
 
 open import Agda.Primitive
+open import Sym.Id
 
 module _
   where
@@ -21,5 +22,12 @@ module _
 
     -- TODO: define by using rec function
 
+-- Show identification of pairs by a dependent proof in the second variable
+Σ-id-dep
+  : ∀ {ℓ} {A : Set ℓ} (g : A -> Set ℓ)
+  -> (a : A) (b1 b2 : g a)
+  -> Id b1 b2
+  -> Id {A = Σ A g} (a , b1) (a , b2)
+Σ-id-dep g a b1 .b1 (refl .b1) = refl'
 
 

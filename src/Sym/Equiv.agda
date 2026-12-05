@@ -12,8 +12,23 @@ open import Agda.Primitive
 isContr : ∀ {ℓ} (X : Set ℓ) -> Set ℓ
 isContr X = Σ X (λ c → (x : X) -> (c ＝ x))
 
-≡-isContr : ∀ {ℓ} {X : Set ℓ} (x : X) -> isContr (Id x x)
-≡-isContr x = refl' , λ { (refl x) → refl' }
+≡-isContr' : ∀ {ℓ} {X : Set ℓ} {x y : X} -> (Id x y) -> isContr (Id x y)
+≡-isContr' {ℓ} {X} {x} {.x} (refl .x) = refl' , λ { (refl x) → refl' }
+
+≡-isContr : ∀ {ℓ} {X : Set ℓ} {x : X} -> isContr (Id x x)
+≡-isContr {ℓ} {X} {x} = ≡-isContr' refl'
+
+-- Prove Id (Σ A B) from Id A, isContr B(a)
+Σ-id-contr
+  : ∀ {ℓ} {A : Set ℓ} {g : A -> Set ℓ}
+  -> (a1 a2 : A)
+  -> Id a1 a2
+  -> (b1 : g a1)
+  -> (b2 : g a2)
+  -> isContr (g a1)
+  -> Id (a1 , b1) (a2 , b2)
+Σ-id-contr {ℓ}{A}{g} a1 .a1 (refl .a1) b1 b2 (ci , cic) =
+  Σ-id-dep g a1 b1 b2 (trans (sym (cic b1)) (cic b2))
 
 -- The singleton type for a : X
 singleton : ∀ {ℓ} (X : Set ℓ) -> (a : X) -> Set ℓ
@@ -56,40 +71,18 @@ module Lemma296
   fgy≡y : {y : Y} -> Id y (f (g y))
   fgy≡y {y} = snd (fst (preImageContr y))
 
-  gfx≡x : {x : X} -> Id (g (f x)) x
-  gfx≡x {x} = 
-    let y = f x
-        x-preImage : preImage f y
-        x-preImage = x , refl'
-        gfx-preImage : preImage f y
-        gfx-preImage = g y , fgy≡y
-    in  ap fst ((snd (preImageContr y)) x-preImage)
+  x≡gfx : {x : X} -> Id x (g (f x)) 
+  x≡gfx {x} = sym (ap fst ((snd (preImageContr (f x))) (x , refl')))
 
-  private
-    preImageG : (x : X) -> preImage g x
-    preImageG x = f x , sym gfx≡x
-
-    preImageConf 
-      :  (x : X)
-      -> (y1 y2 : Y)
-      -> Id y1 y2
-      -> (li : Id x (g y1))
-      -> (ri : Id x (g y2))
-      -> Id (y1 , li) (y2 , ri)
-    preImageConf x y1 y2 (refl y1) (refl x) (refl x) = refl'
-
-    preImageGUniq : (x : X) -> (o : preImage g x) -> Id (preImageG x) o
-    preImageGUniq x (y , yp) = 
-      let pigs = preImageG x
-      in  preImageConf x (fst pigs) y (trans (ap f yp) (sym fgy≡y)) (snd pigs) yp
-
-    preImageGContr : (x : X) -> isContr (preImage g x)
-    preImageGContr x = preImageG x , preImageGUniq x
+  g-equiv : (x : X) -> isContr (preImage g x)
+  g-equiv x = (f x , x≡gfx) , λ { (y , yp) → 
+    Σ-id-contr (f x) y (trans (ap f yp) (sym fgy≡y)) (x≡gfx) yp (≡-isContr' (x≡gfx)) }
 
   equiv⁻¹ : Y ≅ X
-  equiv⁻¹ = g , preImageGContr
+  equiv⁻¹ = g , g-equiv
 
 
 ≅-sym : ∀ {ℓ} {X Y : Set ℓ} -> (X ≅ Y) -> (Y ≅ X)
 ≅-sym {ℓ} {X} {Y} = Lemma296.equiv⁻¹ 
+
 
