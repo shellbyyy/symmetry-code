@@ -51,14 +51,13 @@ module _
 -- definition 2.6.5
 module _ 
   where
-    help : {ℓ : Level} -> {A : Set ℓ} -> {a b : A} -> (p : a ＝ b) -> ((p ∘ (refl a)) ＝ ((refl b) ∘ p))
-    help (refl b) = refl (refl b)
 
     ns : {ℓ ℓ' : Level} -> {X : Set ℓ} -> {Y : Set ℓ'} -> {f g : X -> Y} -> (h : (w : X) -> (f w) ＝ (g w)) -> {x x' : X} -> (p : x ＝ x') -> ((h x') ∘ (ap f p)) ＝ ((ap g p) ∘ (h x))
     -- how to tell agda that (h a) ∘ (refl a) = (h a) and (refl a) ∘ (h a) = (h a) exists? ⇒ like in ex 2.5.3
     -- this is really weird? how to do this nicer?
-    ns h (refl a) = help (h a)
-  
+    ns h (refl a) = help (h a) where
+        help : {ℓ : Level} -> {A : Set ℓ} -> {a b : A} -> (p : a ＝ b) -> ((p ∘ (refl a)) ＝ ((refl b) ∘ p))
+        help (refl b) = refl (refl b)
 data Pi {ℓ} (A : Set ℓ) (B : A -> Set ℓ) : Set ℓ where
   Λ : ((a : A) -> B a) -> Pi A B
 

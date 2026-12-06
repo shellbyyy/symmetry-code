@@ -99,9 +99,9 @@ module _exercise'
     it (refl a) = refl (id' Y)
 
 
-
-
 ≡-uniq : ∀ {ℓ} {X : Set ℓ} -> {x y z : X} -> (a : Id x x) -> (b : Id x x) -> Id a b
 ≡-uniq {ℓ} {X} {x} (refl x) (refl x) = refl'
 
-    
+n6_eq_suc5 : Sym.Nat.n6 ＝ suc Sym.Nat.n5
+n6_eq_suc5 = refl'
+
