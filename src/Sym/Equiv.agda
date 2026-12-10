@@ -20,15 +20,15 @@ isContr X = Σ X (λ c → (x : X) -> (c ＝ x))
 
 -- Prove Id (Σ A B) from Id A, isContr B(a)
 Σ-id-contr
-  : ∀ {ℓ} {A : Set ℓ} {g : A -> Set ℓ}
+  : ∀ {ℓ} {A : Set ℓ} {B : A -> Set ℓ}
   -> (a1 a2 : A)
   -> Id a1 a2
-  -> (b1 : g a1)
-  -> (b2 : g a2)
-  -> isContr (g a1)
+  -> (b1 : B a1)
+  -> (b2 : B a2)
+  -> isContr (B a1)
   -> Id (a1 , b1) (a2 , b2)
-Σ-id-contr {ℓ}{A}{g} a1 .a1 (refl .a1) b1 b2 (ci , cic) =
-  Σ-id-dep g a1 b1 b2 (trans (sym (cic b1)) (cic b2))
+Σ-id-contr {ℓ}{A}{B} a1 .a1 (refl .a1) b1 b2 (ci , cic) =
+  Σ-id-dep B a1 b1 b2 (trans (sym (cic b1)) (cic b2))
 
 -- The singleton type for a : X
 singleton : ∀ {ℓ} (X : Set ℓ) -> (a : X) -> Set ℓ
