@@ -8,9 +8,9 @@ open import Sym.Id
 open import Agda.Primitive
 
 -- Definition 2.9.1
--- meant as isContr(X) = Sum (c : X) ((x : X) -> (c ＝ x))
+-- meant as isContr(X) = Sum (c : X) ((x : X) -> (c == x))
 isContr : ∀ {ℓ} (X : Set ℓ) -> Set ℓ
-isContr X = Σ X (λ c → (x : X) -> (c ＝ x))
+isContr X = Σ X (λ c → (x : X) -> (c == x))
 
 ≡-isContr' : ∀ {ℓ} {X : Set ℓ} {x y : X} -> (Id x y) -> isContr (Id x y)
 ≡-isContr' {ℓ} {X} {x} {.x} (refl .x) = refl' , λ { (refl x) → refl' }
@@ -32,7 +32,7 @@ isContr X = Σ X (λ c → (x : X) -> (c ＝ x))
 
 -- The singleton type for a : X
 singleton : ∀ {ℓ} (X : Set ℓ) -> (a : X) -> Set ℓ
-singleton X a = Σ X (λ x → (a ＝ x))
+singleton X a = Σ X (λ x → (a == x))
 
 -- Lemma 2.9.2: For any types X and a : X the singleton type singleton X a is contractible
 lemma292 : ∀ {ℓ} (X : Set ℓ) -> (a : X) -> isContr(singleton X a)
@@ -40,7 +40,7 @@ lemma292 X a = (a , refl a) , (λ {(x , refl a) → refl'})
 
 -- Definition 2.9.3: Pre-Image / Fiber and equivalence
 preImage : ∀ {ℓ} {X : Set ℓ} -> {Y : Set ℓ} -> (f : X -> Y) -> (y : Y) -> Set ℓ
-preImage {ℓ} {X} f y = Σ X (λ x -> (y ＝ (f x)))
+preImage {ℓ} {X} f y = Σ X (λ x -> (y == (f x)))
 
 isEquiv : ∀ {ℓ} {X : Set ℓ} -> { Y : Set ℓ} -> (f : X -> Y ) -> Set ℓ
 isEquiv {ℓ} {X} {Y} f = Π Y (λ y -> isContr(preImage f y))
