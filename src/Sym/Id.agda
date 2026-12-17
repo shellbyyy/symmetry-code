@@ -20,9 +20,9 @@ module _
     -- data Id {ℓ : Level} {A : Set ℓ} (a : A) : A -> Set ℓ where
     --     instance refl : Id a a
 
-    infix 6 _＝_
-    _＝_ :  A → A → Set ℓ
-    (a ＝ b) = Id a b
+    infix 6 _==_
+    _==_ :  A → A → Set ℓ
+    (a == b) = Id a b
 
 module _ 
     {ℓ : Level}
@@ -49,22 +49,22 @@ module _
     {A : Set ℓ}
     {a b c d : A}
   where
-    e-1 : (p : a ＝ b) -> (((refl b) ∘ p) ＝ p)
+    e-1 : (p : a == b) -> (((refl b) ∘ p) == p)
     e-1 (refl b) = refl (refl b)
 
-    e-2 : (p : a ＝ b) -> ((p ∘ (refl a)) ＝ p)
+    e-2 : (p : a == b) -> ((p ∘ (refl a)) == p)
     e-2 (refl a) = refl (refl a)
 
-    e-3 : (p : a ＝ b) -> (q : b ＝ c) -> (r : c ＝ d) -> ((r ∘ (q ∘ p)) ＝ ((r ∘ q) ∘ p))
+    e-3 : (p : a == b) -> (q : b == c) -> (r : c == d) -> ((r ∘ (q ∘ p)) == ((r ∘ q) ∘ p))
     e-3 (refl a) (refl a) (refl a) = refl (refl a)
 
-    e-4 : (p : a ＝ b) -> (((sym p) ∘ p) ＝ (refl a))
+    e-4 : (p : a == b) -> (((sym p) ∘ p) == (refl a))
     e-4 (refl a) = refl (refl a)
 
-    e-5 : (p : a ＝ b) -> ((p ∘ (sym p)) ＝ (refl b))
+    e-5 : (p : a == b) -> ((p ∘ (sym p)) == (refl b))
     e-5 (refl b) = refl (refl b)
 
-    e-6 : (p : a ＝ b) -> ((sym (sym p)) ＝ p)
+    e-6 : (p : a == b) -> ((sym (sym p)) == p)
     e-6 (refl a) = refl (refl a)
 
 -- exercise 2.5.5
@@ -80,7 +80,7 @@ module _exercise
           ((x : A) → C (g x))
     f ∘' g = λ x → f (g x)
 
-    it : (e : a ＝ b) -> (e' : b ＝ c) -> ((trp T (e' ∘ e)) ＝ ((trp T e' ) ∘' (trp T e)))
+    it : (e : a == b) -> (e' : b == c) -> ((trp T (e' ∘ e)) == ((trp T e' ) ∘' (trp T e)))
     it (refl a) (refl a) = refl (id' (T a))
 
 
@@ -95,13 +95,13 @@ module _exercise'
     Y' : X -> Set ℓ'
     Y' _ = Y
 
-    it : (p : a ＝ b) -> ((trp Y' p) ＝(id' Y))
+    it : (p : a == b) -> ((trp Y' p) ==(id' Y))
     it (refl a) = refl (id' Y)
 
 
 ≡-uniq : ∀ {ℓ} {X : Set ℓ} -> {x y z : X} -> (a : Id x x) -> (b : Id x x) -> Id a b
 ≡-uniq {ℓ} {X} {x} (refl x) (refl x) = refl'
 
-n6_eq_suc5 : Sym.Nat.n6 ＝ suc Sym.Nat.n5
+n6_eq_suc5 : Sym.Nat.n6 == suc Sym.Nat.n5
 n6_eq_suc5 = refl'
 
